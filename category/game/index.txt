@@ -1,0 +1,83 @@
+1:"$Sreact.fragment"
+3:I[60,["65","static/chunks/65-0bd6d0dd005c9821.js","177","static/chunks/app/layout-cbcd2272f47ff384.js"],"default"]
+4:I[4346,[],""]
+5:I[6168,[],""]
+6:I[4159,["65","static/chunks/65-0bd6d0dd005c9821.js","276","static/chunks/276-ba4b8e4728f50ef1.js","974","static/chunks/app/page-4ff9c89a099e1f6f.js"],""]
+7:I[7209,["65","static/chunks/65-0bd6d0dd005c9821.js","177","static/chunks/app/layout-cbcd2272f47ff384.js"],"default"]
+9:I[1587,[],"OutletBoundary"]
+b:I[1587,[],"MetadataBoundary"]
+d:I[1587,[],"ViewportBoundary"]
+f:I[4013,[],""]
+:HL["/_next/static/css/ac8b16fdd6833c85.css","style"]
+2:Ta5d,(function(){
+  function autoTheme(){var h=new Date().getHours();return h>=7&&h<18?'light':'dark';}
+  var last='';
+  // manual=true 表示用户本会话手动切过；跨过时段边界后自动交还定时主题
+  var manual=false;
+  // lastAuto 跟踪自动主题本身的变化，避免把"手动选择与自动值不同"误判为跨时段
+  var lastAuto=autoTheme();
+  // 强制重绘所有 backdrop-filter 元素，解决切换主题时合成层缓存导致卡片"消失"的问题
+  // 原理：先临时禁用 backdrop-filter，触发 reflow，下一帧恢复，浏览器被迫重建合成层
+  function repaintGlass(){
+    var style=document.getElementById('__theme_repaint');
+    if(!style){
+      style=document.createElement('style');
+      style.id='__theme_repaint';
+      document.head.appendChild(style);
+    }
+    style.textContent='.glass-card,.backdrop-blur-sm,.backdrop-blur{backdrop-filter:none !important;-webkit-backdrop-filter:none !important;}';
+    // body 可能尚未解析（head 内首次执行），null 时跳过强制 reflow
+    if(document.body){ void document.body.offsetHeight; }
+    requestAnimationFrame(function(){
+      requestAnimationFrame(function(){ style.textContent=''; });
+    });
+  }
+  function apply(t){
+    var light=t==='light';
+    var el=document.documentElement;
+    el.classList.toggle('light',light);
+    el.style.colorScheme=light?'light':'dark';
+    var changed=t!==last;
+    last=t;
+    // 仅在主题真正变化时强制重绘 backdrop-filter 合成层
+    if(changed) repaintGlass();
+  }
+  function emit(){try{document.dispatchEvent(new CustomEvent('themechange',{detail:{theme:last}}));}catch(e){}}
+  function sync(){
+    var curAuto=autoTheme();
+    // 只有自动主题真正跨过时段边界，才取消手动并交还定时主题
+    if(curAuto!==lastAuto){
+      lastAuto=curAuto;
+      manual=false;
+      apply(curAuto);
+      emit();
+      return;
+    }
+    // 自动主题未变；非手动模式下保持与自动同步（防御性）
+    if(!manual && curAuto!==last){apply(curAuto);emit();}
+  }
+  apply(autoTheme());
+  // 清理旧版本持久化的手动覆盖（新策略：手动切换不跨刷新保留）
+  try{localStorage.removeItem('theme-override-v1');}catch(e){}
+  window.__themeApi={
+    get theme(){return last;},
+    toggle:function(){
+      manual=true;
+      apply(last==='light'?'dark':'light');
+      emit();
+    },
+    onchange:function(fn){
+      function h(e){fn(e.detail.theme);}
+      document.addEventListener('themechange',h);
+      return function(){document.removeEventListener('themechange',h);};
+    }
+  };
+  emit();
+  setInterval(sync,20000);
+})();0:{"P":null,"b":"67JeRoxnwcbQ1TM2tD2my","p":"","c":["","category","game",""],"i":false,"f":[[["",{"children":["category",{"children":[["slug","game","d"],{"children":["__PAGE__",{}]}]}]},"$undefined","$undefined",true],["",["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/css/ac8b16fdd6833c85.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]],["$","html",null,{"lang":"zh-CN","suppressHydrationWarning":true,"children":[["$","head",null,{"children":[["$","script",null,{"dangerouslySetInnerHTML":{"__html":"try{if(localStorage.getItem('hero-fx3d')==='1'){document.documentElement.classList.add('fx3d');}}catch(e){}"}}],["$","script",null,{"dangerouslySetInnerHTML":{"__html":"$2"}}]]}],["$","body",null,{"className":"min-h-screen flex flex-col overflow-x-hidden","suppressHydrationWarning":true,"children":[["$","$L3",null,{}],["$","main",null,{"className":"flex-1","suppressHydrationWarning":true,"children":["$","$L4",null,{"parallelRouterKey":"children","segmentPath":["children"],"error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L5",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":[[],[["$","title",null,{"children":"404: This page could not be found."}],["$","div",null,{"style":{"fontFamily":"system-ui,\"Segoe UI\",Roboto,Helvetica,Arial,sans-serif,\"Apple Color Emoji\",\"Segoe UI Emoji\"","height":"100vh","textAlign":"center","display":"flex","flexDirection":"column","alignItems":"center","justifyContent":"center"},"children":["$","div",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}"}}],["$","h1",null,{"className":"next-error-h1","style":{"display":"inline-block","margin":"0 20px 0 0","padding":"0 23px 0 0","fontSize":24,"fontWeight":500,"verticalAlign":"top","lineHeight":"49px"},"children":404}],["$","div",null,{"style":{"display":"inline-block"},"children":["$","h2",null,{"style":{"fontSize":14,"fontWeight":400,"lineHeight":"49px","margin":0},"children":"This page could not be found."}]}]]}]}]]],"forbidden":"$undefined","unauthorized":"$undefined"}]}],["$","footer",null,{"className":"border-t border-ink-700/60 bg-ink-950","children":[["$","div",null,{"className":"mx-auto max-w-7xl px-4 sm:px-6 py-10 grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4","children":[["$","div",null,{"children":[["$","div",null,{"className":"flex items-center gap-2","children":[["$","span",null,{"className":"relative grid h-7 w-7 place-items-center rounded-lg bg-ink-950","children":[["$","span",null,{"className":"absolute inset-0 rounded-lg bg-gradient-to-r from-cyan via-violet via-rose to-amber2 bg-[length:200%_100%] animate-shimmer opacity-80"}],["$","span",null,{"className":"absolute inset-[1.5px] rounded-[7px] bg-ink-950"}],["$","span",null,{"className":"relative font-bold text-sm bg-gradient-to-r from-cyan via-violet via-rose to-amber2 bg-[length:200%_100%] bg-clip-text text-transparent animate-shimmer","children":"X"}]]}],["$","span",null,{"className":"font-display text-base font-bold text-zinc-100","children":"全球资源库"}]]}],["$","p",null,{"className":"mt-3 text-sm leading-relaxed text-zinc-500","children":"全面、分类清晰的软件与学习资源分享站，所有资源通过中国移动云盘 / 123 云盘下载。"}]]}],["$","div",null,{"children":[["$","h4",null,{"className":"text-sm font-semibold text-zinc-300","children":"资源分类"}],["$","ul",null,{"className":"mt-3 grid grid-cols-2 gap-x-3 gap-y-2 text-sm text-zinc-500","children":[["$","li",null,{"children":["$","$L6",null,{"href":"/category/kaoyan","className":"hover:text-violet-glow","children":"考研资料"}]}],["$","li",null,{"children":["$","$L6",null,{"href":"/category/certificate","className":"hover:text-violet-glow","children":"资格证书"}]}],["$","li",null,{"children":["$","$L6",null,{"href":"/category/software","className":"hover:text-violet-glow","children":"专业软件"}]}],["$","li",null,{"children":["$","$L6",null,{"href":"/category/coding","className":"hover:text-violet-glow","children":"编程开发"}]}],["$","li",null,{"children":["$","$L6",null,{"href":"/category/ai-tools","className":"hover:text-violet-glow","children":"AI 工具"}]}],["$","li",null,{"children":["$","$L6",null,{"href":"/category/ebook","className":"hover:text-violet-glow","children":"电子书库"}]}],["$","li",null,{"children":["$","$L6",null,{"href":"/category/game","className":"hover:text-violet-glow","children":"游戏资源"}]}],["$","li",null,{"children":["$","$L6",null,{"href":"/category/wallpaper","className":"hover:text-violet-glow","children":"壁纸头像"}]}]]}]]}],["$","div",null,{"children":[["$","h4",null,{"className":"text-sm font-semibold text-zinc-300","children":"关于"}],["$","ul",null,{"className":"mt-3 space-y-2 text-sm text-zinc-500","children":["$","li",null,{"children":["$","$L6",null,{"href":"/about","className":"hover:text-cyan","children":"关于本站"}]}]}]]}],["$","div",null,{"children":[["$","h4",null,{"className":"text-sm font-semibold text-zinc-300","children":"声明"}],["$","p",null,{"className":"mt-3 text-xs leading-relaxed text-zinc-500","children":"本站仅做资源索引分享，所有资源版权归原作者所有，请于下载后 24 小时内删除。如涉版权请联系删除。"}]]}]]}],["$","div",null,{"className":"border-t border-ink-700/60 py-4 text-center text-xs text-zinc-600","children":["© 2026 aiosCEO. 保留所有权利.",["$","br",null,{"className":"sm:hidden"}],["$","span",null,{"className":"sm:ml-2","children":["由 ",["$","a",null,{"href":"https://aiosceo.net","className":"hover:text-violet-glow transition-colors","children":"aiosceo.net"}]," 提供核心技术支持"]}]]}]]}],["$","$L7",null,{}],["$","script",null,{"dangerouslySetInnerHTML":{"__html":"document.querySelectorAll('[data-trae-ref]').forEach(function(el){el.removeAttribute('data-trae-ref')});"}}]]}]]}]]}],{"children":["category",["$","$1","c",{"children":[null,["$","$L4",null,{"parallelRouterKey":"children","segmentPath":["children","category","children"],"error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L5",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}],{"children":[["slug","game","d"],["$","$1","c",{"children":[null,["$","$L4",null,{"parallelRouterKey":"children","segmentPath":["children","category","children","$0:f:0:1:2:children:2:children:0","children"],"error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L5",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}],{"children":["__PAGE__",["$","$1","c",{"children":["$L8",null,["$","$L9",null,{"children":"$La"}]]}],{},null,false]},null,false]},null,false]},null,false],["$","$1","h",{"children":[null,["$","$1","sv8DP3dtWqAs5868BtoTP",{"children":[["$","$Lb",null,{"children":"$Lc"}],["$","$Ld",null,{"children":"$Le"}],null]}]]}],false]],"m":"$undefined","G":["$f","$undefined"],"s":false,"S":true}
+10:"$Sreact.suspense"
+11:I[1404,["65","static/chunks/65-0bd6d0dd005c9821.js","276","static/chunks/276-ba4b8e4728f50ef1.js","48","static/chunks/48-52afd88ff1bb8404.js","98","static/chunks/98-1bdf6b90f94c4920.js","457","static/chunks/app/category/%5Bslug%5D/page-984f2f2d471e45f7.js"],"default"]
+8:["$","$10",null,{"fallback":null,"children":["$","$L11",null,{"slug":"game"}]}]
+e:[["$","meta","0",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]
+c:[["$","meta","0",{"charSet":"utf-8"}],["$","title","1",{"children":"全球资源库 · 软件与学习资源分享站"}],["$","meta","2",{"name":"description","content":"全面齐全的资源分享网站，涵盖考研资料、资格证书、专业软件、AI 工具、电子书库、游戏资源、壁纸头像、兴趣技能等十三大分类，所有资源通过中国移动云盘或 123 云盘下载。"}],["$","meta","3",{"name":"author","content":"全球资源库"}],["$","meta","4",{"name":"keywords","content":"软件分享,考研资料,资格证书,专业软件,编程开发,AI 工具,电子书,游戏资源,壁纸,中国移动云盘,123云盘,资源下载"}],["$","meta","5",{"name":"robots","content":"index, follow"}],["$","meta","6",{"property":"og:title","content":"全球资源库 · 软件与学习资源分享站"}],["$","meta","7",{"property":"og:description","content":"分类清晰的软件与学习资源分享网站，一键复制云盘下载链接。"}],["$","meta","8",{"property":"og:locale","content":"zh_CN"}],["$","meta","9",{"property":"og:type","content":"website"}],["$","meta","10",{"name":"twitter:card","content":"summary"}],["$","meta","11",{"name":"twitter:title","content":"全球资源库 · 软件与学习资源分享站"}],["$","meta","12",{"name":"twitter:description","content":"分类清晰的软件与学习资源分享网站，一键复制云盘下载链接。"}]]
+a:null

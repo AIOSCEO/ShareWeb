@@ -1,0 +1,80 @@
+1:"$Sreact.fragment"
+3:I[60,["65","static/chunks/65-0bd6d0dd005c9821.js","177","static/chunks/app/layout-cbcd2272f47ff384.js"],"default"]
+4:I[4346,[],""]
+5:I[6168,[],""]
+6:I[4159,["65","static/chunks/65-0bd6d0dd005c9821.js","276","static/chunks/276-ba4b8e4728f50ef1.js","974","static/chunks/app/page-4ff9c89a099e1f6f.js"],""]
+7:I[7209,["65","static/chunks/65-0bd6d0dd005c9821.js","177","static/chunks/app/layout-cbcd2272f47ff384.js"],"default"]
+8:I[1587,[],"OutletBoundary"]
+a:I[1587,[],"MetadataBoundary"]
+c:I[1587,[],"ViewportBoundary"]
+e:I[4013,[],""]
+:HL["/_next/static/css/ac8b16fdd6833c85.css","style"]
+2:Ta5d,(function(){
+  function autoTheme(){var h=new Date().getHours();return h>=7&&h<18?'light':'dark';}
+  var last='';
+  // manual=true 表示用户本会话手动切过；跨过时段边界后自动交还定时主题
+  var manual=false;
+  // lastAuto 跟踪自动主题本身的变化，避免把"手动选择与自动值不同"误判为跨时段
+  var lastAuto=autoTheme();
+  // 强制重绘所有 backdrop-filter 元素，解决切换主题时合成层缓存导致卡片"消失"的问题
+  // 原理：先临时禁用 backdrop-filter，触发 reflow，下一帧恢复，浏览器被迫重建合成层
+  function repaintGlass(){
+    var style=document.getElementById('__theme_repaint');
+    if(!style){
+      style=document.createElement('style');
+      style.id='__theme_repaint';
+      document.head.appendChild(style);
+    }
+    style.textContent='.glass-card,.backdrop-blur-sm,.backdrop-blur{backdrop-filter:none !important;-webkit-backdrop-filter:none !important;}';
+    // body 可能尚未解析（head 内首次执行），null 时跳过强制 reflow
+    if(document.body){ void document.body.offsetHeight; }
+    requestAnimationFrame(function(){
+      requestAnimationFrame(function(){ style.textContent=''; });
+    });
+  }
+  function apply(t){
+    var light=t==='light';
+    var el=document.documentElement;
+    el.classList.toggle('light',light);
+    el.style.colorScheme=light?'light':'dark';
+    var changed=t!==last;
+    last=t;
+    // 仅在主题真正变化时强制重绘 backdrop-filter 合成层
+    if(changed) repaintGlass();
+  }
+  function emit(){try{document.dispatchEvent(new CustomEvent('themechange',{detail:{theme:last}}));}catch(e){}}
+  function sync(){
+    var curAuto=autoTheme();
+    // 只有自动主题真正跨过时段边界，才取消手动并交还定时主题
+    if(curAuto!==lastAuto){
+      lastAuto=curAuto;
+      manual=false;
+      apply(curAuto);
+      emit();
+      return;
+    }
+    // 自动主题未变；非手动模式下保持与自动同步（防御性）
+    if(!manual && curAuto!==last){apply(curAuto);emit();}
+  }
+  apply(autoTheme());
+  // 清理旧版本持久化的手动覆盖（新策略：手动切换不跨刷新保留）
+  try{localStorage.removeItem('theme-override-v1');}catch(e){}
+  window.__themeApi={
+    get theme(){return last;},
+    toggle:function(){
+      manual=true;
+      apply(last==='light'?'dark':'light');
+      emit();
+    },
+    onchange:function(fn){
+      function h(e){fn(e.detail.theme);}
+      document.addEventListener('themechange',h);
+      return function(){document.removeEventListener('themechange',h);};
+    }
+  };
+  emit();
+  setInterval(sync,20000);
+})();0:{"P":null,"b":"67JeRoxnwcbQ1TM2tD2my","p":"","c":["","about",""],"i":false,"f":[[["",{"children":["about",{"children":["__PAGE__",{}]}]},"$undefined","$undefined",true],["",["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/css/ac8b16fdd6833c85.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]],["$","html",null,{"lang":"zh-CN","suppressHydrationWarning":true,"children":[["$","head",null,{"children":[["$","script",null,{"dangerouslySetInnerHTML":{"__html":"try{if(localStorage.getItem('hero-fx3d')==='1'){document.documentElement.classList.add('fx3d');}}catch(e){}"}}],["$","script",null,{"dangerouslySetInnerHTML":{"__html":"$2"}}]]}],["$","body",null,{"className":"min-h-screen flex flex-col overflow-x-hidden","suppressHydrationWarning":true,"children":[["$","$L3",null,{}],["$","main",null,{"className":"flex-1","suppressHydrationWarning":true,"children":["$","$L4",null,{"parallelRouterKey":"children","segmentPath":["children"],"error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L5",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":[[],[["$","title",null,{"children":"404: This page could not be found."}],["$","div",null,{"style":{"fontFamily":"system-ui,\"Segoe UI\",Roboto,Helvetica,Arial,sans-serif,\"Apple Color Emoji\",\"Segoe UI Emoji\"","height":"100vh","textAlign":"center","display":"flex","flexDirection":"column","alignItems":"center","justifyContent":"center"},"children":["$","div",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}"}}],["$","h1",null,{"className":"next-error-h1","style":{"display":"inline-block","margin":"0 20px 0 0","padding":"0 23px 0 0","fontSize":24,"fontWeight":500,"verticalAlign":"top","lineHeight":"49px"},"children":404}],["$","div",null,{"style":{"display":"inline-block"},"children":["$","h2",null,{"style":{"fontSize":14,"fontWeight":400,"lineHeight":"49px","margin":0},"children":"This page could not be found."}]}]]}]}]]],"forbidden":"$undefined","unauthorized":"$undefined"}]}],["$","footer",null,{"className":"border-t border-ink-700/60 bg-ink-950","children":[["$","div",null,{"className":"mx-auto max-w-7xl px-4 sm:px-6 py-10 grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4","children":[["$","div",null,{"children":[["$","div",null,{"className":"flex items-center gap-2","children":[["$","span",null,{"className":"relative grid h-7 w-7 place-items-center rounded-lg bg-ink-950","children":[["$","span",null,{"className":"absolute inset-0 rounded-lg bg-gradient-to-r from-cyan via-violet via-rose to-amber2 bg-[length:200%_100%] animate-shimmer opacity-80"}],["$","span",null,{"className":"absolute inset-[1.5px] rounded-[7px] bg-ink-950"}],["$","span",null,{"className":"relative font-bold text-sm bg-gradient-to-r from-cyan via-violet via-rose to-amber2 bg-[length:200%_100%] bg-clip-text text-transparent animate-shimmer","children":"X"}]]}],["$","span",null,{"className":"font-display text-base font-bold text-zinc-100","children":"全球资源库"}]]}],["$","p",null,{"className":"mt-3 text-sm leading-relaxed text-zinc-500","children":"全面、分类清晰的软件与学习资源分享站，所有资源通过中国移动云盘 / 123 云盘下载。"}]]}],["$","div",null,{"children":[["$","h4",null,{"className":"text-sm font-semibold text-zinc-300","children":"资源分类"}],["$","ul",null,{"className":"mt-3 grid grid-cols-2 gap-x-3 gap-y-2 text-sm text-zinc-500","children":[["$","li",null,{"children":["$","$L6",null,{"href":"/category/kaoyan","className":"hover:text-violet-glow","children":"考研资料"}]}],["$","li",null,{"children":["$","$L6",null,{"href":"/category/certificate","className":"hover:text-violet-glow","children":"资格证书"}]}],["$","li",null,{"children":["$","$L6",null,{"href":"/category/software","className":"hover:text-violet-glow","children":"专业软件"}]}],["$","li",null,{"children":["$","$L6",null,{"href":"/category/coding","className":"hover:text-violet-glow","children":"编程开发"}]}],["$","li",null,{"children":["$","$L6",null,{"href":"/category/ai-tools","className":"hover:text-violet-glow","children":"AI 工具"}]}],["$","li",null,{"children":["$","$L6",null,{"href":"/category/ebook","className":"hover:text-violet-glow","children":"电子书库"}]}],["$","li",null,{"children":["$","$L6",null,{"href":"/category/game","className":"hover:text-violet-glow","children":"游戏资源"}]}],["$","li",null,{"children":["$","$L6",null,{"href":"/category/wallpaper","className":"hover:text-violet-glow","children":"壁纸头像"}]}]]}]]}],["$","div",null,{"children":[["$","h4",null,{"className":"text-sm font-semibold text-zinc-300","children":"关于"}],["$","ul",null,{"className":"mt-3 space-y-2 text-sm text-zinc-500","children":["$","li",null,{"children":["$","$L6",null,{"href":"/about","className":"hover:text-cyan","children":"关于本站"}]}]}]]}],["$","div",null,{"children":[["$","h4",null,{"className":"text-sm font-semibold text-zinc-300","children":"声明"}],["$","p",null,{"className":"mt-3 text-xs leading-relaxed text-zinc-500","children":"本站仅做资源索引分享，所有资源版权归原作者所有，请于下载后 24 小时内删除。如涉版权请联系删除。"}]]}]]}],["$","div",null,{"className":"border-t border-ink-700/60 py-4 text-center text-xs text-zinc-600","children":["© 2026 aiosCEO. 保留所有权利.",["$","br",null,{"className":"sm:hidden"}],["$","span",null,{"className":"sm:ml-2","children":["由 ",["$","a",null,{"href":"https://aiosceo.net","className":"hover:text-violet-glow transition-colors","children":"aiosceo.net"}]," 提供核心技术支持"]}]]}]]}],["$","$L7",null,{}],["$","script",null,{"dangerouslySetInnerHTML":{"__html":"document.querySelectorAll('[data-trae-ref]').forEach(function(el){el.removeAttribute('data-trae-ref')});"}}]]}]]}]]}],{"children":["about",["$","$1","c",{"children":[null,["$","$L4",null,{"parallelRouterKey":"children","segmentPath":["children","about","children"],"error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L5",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}],{"children":["__PAGE__",["$","$1","c",{"children":[["$","div",null,{"className":"mx-auto max-w-3xl px-4 sm:px-6 py-12","children":[["$","h1",null,{"className":"font-display text-3xl font-bold text-zinc-100","children":"关于全球资源库"}],["$","p",null,{"className":"mt-4 text-sm leading-relaxed text-zinc-400","children":"全球资源库是一个全面、分类清晰、高性能的软件与学习资源分享网站。我们收录考研资料、资格证书、专业软件、办公资源、编程开发、影音资源、学习资料等七大分类资源，所有资源通过中国移动云盘或 123 云盘分享下载。"}],["$","div",null,{"className":"mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2","children":[["$","div","分类清晰",{"className":"glass-card rounded-xl p-5","children":[["$","span",null,{"className":"grid h-10 w-10 place-items-center rounded-lg bg-cyan/10 text-cyan","children":["$","svg",null,{"ref":"$undefined","xmlns":"http://www.w3.org/2000/svg","width":24,"height":24,"viewBox":"0 0 24 24","fill":"none","stroke":"currentColor","strokeWidth":2,"strokeLinecap":"round","strokeLinejoin":"round","className":"lucide lucide-layers h-5 w-5","children":[["$","path","zw3jo",{"d":"M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z"}],["$","path","1wduqc",{"d":"M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12"}],["$","path","kqbvx6",{"d":"M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17"}],"$undefined"]}]}],["$","h3",null,{"className":"mt-3 font-semibold text-zinc-100","children":"分类清晰"}],["$","p",null,{"className":"mt-1 text-xs text-zinc-500","children":"七大一级分类，二级细分，直达所需。"}]]}],["$","div","极致性能",{"className":"glass-card rounded-xl p-5","children":[["$","span",null,{"className":"grid h-10 w-10 place-items-center rounded-lg bg-cyan/10 text-cyan","children":["$","svg",null,{"ref":"$undefined","xmlns":"http://www.w3.org/2000/svg","width":24,"height":24,"viewBox":"0 0 24 24","fill":"none","stroke":"currentColor","strokeWidth":2,"strokeLinecap":"round","strokeLinejoin":"round","className":"lucide lucide-zap h-5 w-5","children":[["$","path","1xq2db",{"d":"M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"}],"$undefined"]}]}],["$","h3",null,{"className":"mt-3 font-semibold text-zinc-100","children":"极致性能"}],["$","p",null,{"className":"mt-1 text-xs text-zinc-500","children":"基于 Next.js 15 + Vercel Edge，首屏毫秒级。"}]]}],["$","div","云盘直链",{"className":"glass-card rounded-xl p-5","children":[["$","span",null,{"className":"grid h-10 w-10 place-items-center rounded-lg bg-cyan/10 text-cyan","children":["$","svg",null,{"ref":"$undefined","xmlns":"http://www.w3.org/2000/svg","width":24,"height":24,"viewBox":"0 0 24 24","fill":"none","stroke":"currentColor","strokeWidth":2,"strokeLinecap":"round","strokeLinejoin":"round","className":"lucide lucide-shield h-5 w-5","children":[["$","path","oel41y",{"d":"M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"}],"$undefined"]}]}],["$","h3",null,{"className":"mt-3 font-semibold text-zinc-100","children":"云盘直链"}],["$","p",null,{"className":"mt-1 text-xs text-zinc-500","children":"中国移动云盘 / 123 云盘，一键复制下载。"}]]}],["$","div","持续更新",{"className":"glass-card rounded-xl p-5","children":[["$","span",null,{"className":"grid h-10 w-10 place-items-center rounded-lg bg-cyan/10 text-cyan","children":["$","svg",null,{"ref":"$undefined","xmlns":"http://www.w3.org/2000/svg","width":24,"height":24,"viewBox":"0 0 24 24","fill":"none","stroke":"currentColor","strokeWidth":2,"strokeLinecap":"round","strokeLinejoin":"round","className":"lucide lucide-database h-5 w-5","children":[["$","ellipse","msslwz",{"cx":"12","cy":"5","rx":"9","ry":"3"}],["$","path","1wlel7",{"d":"M3 5V19A9 3 0 0 0 21 19V5"}],["$","path","mv7ke4",{"d":"M3 12A9 3 0 0 0 21 12"}],"$undefined"]}]}],["$","h3",null,{"className":"mt-3 font-semibold text-zinc-100","children":"持续更新"}],["$","p",null,{"className":"mt-1 text-xs text-zinc-500","children":"资源实时发布，ISR 增量静态化。"}]]}]]}],["$","div",null,{"className":"mt-10 rounded-xl border border-ember/30 bg-ember/5 p-5 text-sm text-zinc-300","children":[["$","h3",null,{"className":"font-semibold text-ember","children":"免责声明"}],["$","p",null,{"className":"mt-2 text-xs leading-relaxed text-zinc-500","children":"本站仅做资源索引分享，所有资源版权归原作者所有，请于下载后 24 小时内删除。如涉版权问题请联系我们，核实后立即删除。"}]]}]]}],null,["$","$L8",null,{"children":"$L9"}]]}],{},null,false]},null,false]},null,false],["$","$1","h",{"children":[null,["$","$1","FVPSEc7ADCRW0HMlcAq3l",{"children":[["$","$La",null,{"children":"$Lb"}],["$","$Lc",null,{"children":"$Ld"}],null]}]]}],false]],"m":"$undefined","G":["$e","$undefined"],"s":false,"S":true}
+d:[["$","meta","0",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]
+b:[["$","meta","0",{"charSet":"utf-8"}],["$","title","1",{"children":"关于本站 · 全球资源库"}],["$","meta","2",{"name":"description","content":"全球资源库是一个全面、分类清晰的软件与学习资源分享站。"}],["$","meta","3",{"name":"author","content":"全球资源库"}],["$","meta","4",{"name":"keywords","content":"软件分享,考研资料,资格证书,专业软件,编程开发,AI 工具,电子书,游戏资源,壁纸,中国移动云盘,123云盘,资源下载"}],["$","meta","5",{"name":"robots","content":"index, follow"}],["$","meta","6",{"property":"og:title","content":"全球资源库 · 软件与学习资源分享站"}],["$","meta","7",{"property":"og:description","content":"分类清晰的软件与学习资源分享网站，一键复制云盘下载链接。"}],["$","meta","8",{"property":"og:locale","content":"zh_CN"}],["$","meta","9",{"property":"og:type","content":"website"}],["$","meta","10",{"name":"twitter:card","content":"summary"}],["$","meta","11",{"name":"twitter:title","content":"全球资源库 · 软件与学习资源分享站"}],["$","meta","12",{"name":"twitter:description","content":"分类清晰的软件与学习资源分享网站，一键复制云盘下载链接。"}]]
+9:null
